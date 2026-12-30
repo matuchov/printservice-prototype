@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Админ-панель (демо) — PrintService</title>
+  <meta name="theme-color" content="#0f1a2e">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="admin.css">
+  <script src="data.js" defer></script>
+  <script src="store.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+
+  <!-- SVG-спрайт админки -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="a-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="a-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6a1.2 1.2 0 0 1 0 1.7z"/><circle cx="8" cy="8" r="1.6"/></symbol>
+    <symbol id="a-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="a-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+    <symbol id="a-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></symbol>
+    <symbol id="a-external" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="a-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="a-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="a-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+    <symbol id="a-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+    <symbol id="a-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="a-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="a-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="a-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="a-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></symbol>
+    <symbol id="a-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="a-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="a-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="a-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-4 2 1.4-4.2A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="a-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="a-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="a-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></symbol>
+    <symbol id="a-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.3 6.4L3 16M3 21v-5h5"/></symbol>
+    <symbol id="a-max" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2f7df6"/><path d="M6.6 16.2V7.8h2.6l2.8 4.1 2.8-4.1h2.6v8.4h-2.4v-4.6L12 15.7l-3-4.1v4.6z" fill="#fff"/></symbol>
+    <symbol id="a-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="a-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  </svg>
+
+  <!-- ================= Экран входа ================= -->
+  <section class="login-screen" id="login-screen" aria-labelledby="login-title">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-brand__deco" aria-hidden="true"></div>
+        <a class="logo logo--light" href="index.html">
+          <svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#2f7df6"/>
+            <g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 27V21a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v6"/>
+              <rect x="13" y="27" width="38" height="20" rx="6" fill="#fff" stroke="none"/>
+              <path d="M22 47h20v5H22z" fill="#fff" stroke="none"/>
+              <path d="M25 35h14" stroke="#2f7df6"/>
+            </g>
+          </svg>
+          <span class="logo__text"><strong>PrintService</strong><span>Сервисный центр</span></span>
+        </a>
+        <h2>Панель управления сайтом</h2>
+        <p>Меняйте цены, услуги и контакты — лендинг, калькулятор и микроразметка обновятся автоматически.</p>
+        <ul class="login-features">
+          <li><span><svg class="icon" aria-hidden="true"><use href="#a-tag"></use></svg></span>Цены и услуги: карточки, калькулятор, JSON-LD</li>
+          <li><span><svg class="icon" aria-hidden="true"><use href="#a-phone"></use></svg></span>Контакты: телефон, адрес, MAX и VK</li>
+          <li><span><svg class="icon" aria-hidden="true"><use href="#a-inbox"></use></svg></span>Заявки: из калькулятора и формы звонка</li>
+        </ul>
+        <span class="login-brand__foot">Прототип · демо-режим · не для продакшена</span>
+      </div>
+
+      <div class="login-panel">
+        <span class="demo-pill">Демо-доступ</span>
+        <h1 id="login-title">Вход в админ-панель</h1>
+        <p class="login-lead">Введите демо-логин и пароль, чтобы открыть управление сайтом.</p>
+
+        <form id="login-form" novalidate>
+          <div class="afield">
+            <label for="login-user">Логин</label>
+            <input id="login-user" name="user" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="admin" required>
+          </div>
+          <div class="afield">
+            <label for="login-pass">Пароль</label>
+            <input id="login-pass" name="pass" type="password" autocomplete="current-password" placeholder="••••" required>
+          </div>
+          <p class="aerror" id="login-error" role="alert" hidden></p>
+          <button class="btn btn--primary btn--full btn--lg" type="submit">
+            Войти в панель
+            <svg class="icon" aria-hidden="true"><use href="#a-external"></use></svg>
+          </button>
+        </form>
+
+        <div class="login-hint">
+          <div>
+            <strong>Демо-доступ</strong>
+            <p>Логин <code>admin</code> · пароль <code>demo</code></p>
+          </div>
+          <button class="btn btn--outline btn--sm" type="button" data-fill-login>Подставить</button>
+        </div>
+        <p class="login-note"><svg class="icon" aria-hidden="true"><use href="#a-shield"></use></svg> В продакшене — отдельный поддомен с noindex, 2FA/Passkey, RBAC, аудит действий и хеширование паролей на сервере.</p>
+        <a class="login-back" href="index.html">← Вернуться на сайт</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Приложение ================= -->
+  <div class="admin-app" id="admin-app" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Меню админ-панели">
+      <div class="sidebar__brand">
+        <a class="logo logo--light" href="index.html" target="_blank" rel="noopener">
+          <svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#2f7df6"/>
+            <g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 27V21a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v6"/>
+              <rect x="13" y="27" width="38" height="20" rx="6" fill="#fff" stroke="none"/>
+              <path d="M22 47h20v5H22z" fill="#fff" stroke="none"/>
+              <path d="M25 35h14" stroke="#2f7df6"/>
+            </g>
+          </svg>
+          <span class="logo__text"><strong>PrintService</strong><span>Сервисный центр</span></span>
+        </a>
+        <span class="sidebar__env">Админка · демо</span>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Разделы">
+        <button class="side-link is-active" type="button" data-section="overview">
+          <svg class="icon" aria-hidden="true"><use href="#a-grid"></use></svg><span>Обзор</span>
+        </button>
+        <button class="side-link" type="button" data-section="prices">
+          <svg class="icon" aria-hidden="true"><use href="#a-tag"></use></svg><span>Цены и услуги</span><span class="side-count" id="count-services">4</span>
+        </button>
+        <button class="side-link" type="button" data-section="contacts">
+          <svg class="icon" aria-hidden="true"><use href="#a-phone"></use></svg><span>Контакты</span>
+        </button>
+        <button class="side-link" type="button" data-section="leads">
+          <svg class="icon" aria-hidden="true"><use href="#a-inbox"></use></svg><span>Заявки</span><span class="side-badge" id="count-new-leads" hidden>0</span>
+        </button>
+        <button class="side-link" type="button" data-section="settings">
+          <svg class="icon" aria-hidden="true"><use href="#a-settings"></use></svg><span>Настройки</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__note">
+        <span class="sidebar__note-icon"><svg class="icon" aria-hidden="true"><use href="#a-alert"></use></svg></span>
+        <div>
+          <strong>Демо-режим</strong>
+          <p>Правки и заявки хранятся в localStorage этого браузера. Для продакшена нужны сервер в РФ, БД и защищённый вход.</p>
+        </div>
+      </div>
+
+      <div class="sidebar__foot">
+        <a class="side-link side-link--ghost" href="index.html" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#a-external"></use></svg><span>Открыть сайт</span>
+        </a>
+        <button class="side-link side-link--ghost" type="button" id="logout-btn">
+          <svg class="icon" aria-hidden="true"><use href="#a-logout"></use></svg><span>Выйти</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="topbar">
+        <div class="topbar__title">
+          <h1 id="page-title">Обзор</h1>
+          <p id="page-subtitle">Сводка по сайту и последние заявки</p>
+        </div>
+        <div class="topbar__actions">
+          <span class="dirty-pill" id="dirty-pill" hidden><span class="dirty-dot"></span> Есть несохранённые изменения</span>
+          <button class="btn btn--primary btn--sm" id="top-save" type="button" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#a-save"></use></svg> Сохранить
+          </button>
+          <span class="topbar__user"><span class="topbar__avatar" aria-hidden="true">В</span><span><strong>Владелец</strong><small>демо-доступ</small></span></span>
+        </div>
+      </header>
+
+      <main class="admin-content" id="admin-content">
+
+        <!-- Обзор -->
+        <section class="admin-section" data-section="overview" aria-label="Обзор">
+          <div id="overview-section"></div>
+        </section>
+
+        <!-- Цены и услуги -->
+        <section class="admin-section" data-section="prices" aria-label="Цены и услуги" hidden>
+          <div id="prices-section"></div>
+        </section>
+
+        <!-- Контакты -->
+        <section class="admin-section" data-section="contacts" aria-label="Контакты" hidden>
+          <form id="contacts-form" novalidate>
+            <div class="apanel">
+              <div class="apanel__head">
+                <div>
+                  <h2>Телефон, почта и режим работы</h2>
+                  <p>Показываются в шапке, контактах, футере, формах и микроразметке.</p>
+                </div>
+                <span class="apanel__icon"><svg class="icon" aria-hidden="true"><use href="#a-phone"></use></svg></span>
+              </div>
+              <div class="apanel__body agrid agrid--2">
+                <div class="afield">
+                  <label for="c-phone">Телефон</label>
+                  <input id="c-phone" type="tel" data-cfield="phone" placeholder="+7 (861) 123-45-67" autocomplete="off">
+                  <small class="ahint">Ссылки «Позвонить» пересчитаются автоматически.</small>
+                </div>
+                <div class="afield">
+                  <label for="c-email">Email</label>
+                  <input id="c-email" type="email" data-cfield="email" placeholder="info@printservice-krd.ru" autocomplete="off">
+                </div>
+                <div class="afield">
+                  <label for="c-hours">Режим работы (полностью)</label>
+                  <input id="c-hours" type="text" data-cfield="hours" placeholder="Ежедневно: 9:00–21:00">
+                </div>
+                <div class="afield">
+                  <label for="c-hours-short">Режим работы (коротко, для шапки)</label>
+                  <input id="c-hours-short" type="text" data-cfield="hoursShort" placeholder="Ежедневно 9:00–21:00">
+                </div>
+              </div>
+            </div>
+
+            <div class="apanel">
+              <div class="apanel__head">
+                <div>
+                  <h2>Адрес и карта</h2>
+                  <p>Адрес выводится в контактах, футере и JSON-LD. Карта открывается в Яндекс Картах.</p>
+                </div>
+                <span class="apanel__icon"><svg class="icon" aria-hidden="true"><use href="#a-edit"></use></svg></span>
+              </div>
+              <div class="apanel__body agrid agrid--2">
+                <div class="afield">
+                  <label for="c-address">Адрес полностью</label>
+                  <input id="c-address" type="text" data-cfield="address" placeholder="г. Краснодар, ул. Примерная, д. 1">
+                </div>
+                <div class="afield">
+                  <label for="c-address-short">Адрес кратко (карта, разметка)</label>
+                  <input id="c-address-short" type="text" data-cfield="addressShort" placeholder="ул. Примерная, д. 1">
+                </div>
+                <div class="afield">
+                  <label for="c-landmark">Ориентир / район</label>
+                  <input id="c-landmark" type="text" data-cfield="landmark" placeholder="Центральный округ · рядом с парком">
+                </div>
+                <div class="afield">
+                  <label for="c-map-label">Подпись метки на карте</label>
+                  <input id="c-map-label" type="text" data-cfield="mapLabel" placeholder="Краснодар, ул. Примерная, 1">
+                </div>
+                <div class="afield">
+                  <label for="c-map-url">Ссылка на точку в Яндекс Картах</label>
+                  <input id="c-map-url" type="url" data-cfield="mapUrl" placeholder="https://yandex.ru/maps/...">
+                </div>
+                <div class="afield">
+                  <label for="c-route-url">Ссылка «Построить маршрут»</label>
+                  <input id="c-route-url" type="url" data-cfield="routeUrl" placeholder="https://yandex.ru/maps/?rtext=...">
+                </div>
+                <div class="afield">
+                  <label for="c-geo-lat">Широта (geo)</label>
+                  <input id="c-geo-lat" type="number" step="0.00001" data-cfield="geo.lat" placeholder="45.03547">
+                </div>
+                <div class="afield">
+                  <label for="c-geo-lng">Долгота (geo)</label>
+                  <input id="c-geo-lng" type="number" step="0.00001" data-cfield="geo.lng" placeholder="38.97531">
+                </div>
+              </div>
+            </div>
+
+            <div class="apanel">
+              <div class="apanel__head">
+                <div>
+                  <h2>Реквизиты</h2>
+                  <p>Юридическое лицо и налоги выводятся в футере и правовых документах. Сейчас — заглушка «Рога и копыта».</p>
+                </div>
+                <span class="apanel__icon"><svg class="icon" aria-hidden="true"><use href="#a-shield"></use></svg></span>
+              </div>
+              <div class="apanel__body agrid agrid--2">
+                <div class="afield">
+                  <label for="c-legal-name">Наименование</label>
+                  <input id="c-legal-name" type="text" data-cfield="legal.name" placeholder="ООО «Рога и копыта»">
+                </div>
+                <div class="afield">
+                  <label for="c-legal-address">Юридический адрес</label>
+                  <input id="c-legal-address" type="text" data-cfield="legal.address" placeholder="г. Краснодар, ...">
+                </div>
+                <div class="afield">
+                  <label for="c-legal-inn">ИНН</label>
+                  <input id="c-legal-inn" type="text" inputmode="numeric" data-cfield="legal.inn" placeholder="0000000000">
+                </div>
+                <div class="afield">
+                  <label for="c-legal-ogrn">ОГРН</label>
+                  <input id="c-legal-ogrn" type="text" inputmode="numeric" data-cfield="legal.ogrn" placeholder="0000000000000">
+                </div>
+              </div>
+            </div>
+
+            <div class="apanel">
+              <div class="apanel__head">
+                <div>
+                  <h2>Соцсети для связи</h2>
+                  <p>На сайте публично показываются только MAX и VK. Telegram и WhatsApp не выводим из-за ограничений и рисков по ПДн.</p>
+                </div>
+                <span class="apanel__icon"><svg class="icon" aria-hidden="true"><use href="#a-chat"></use></svg></span>
+              </div>
+              <div class="apanel__body agrid agrid--2">
+                <div class="afield">
+                  <label for="c-social-max">Ссылка MAX</label>
+                  <input id="c-social-max" type="url" data-cfield="social.max" placeholder="https://max.ru/...">
+                </div>
+                <div class="afield">
+                  <label for="c-social-vk">Ссылка VK</label>
+                  <input id="c-social-vk" type="url" data-cfield="social.vk" placeholder="https://vk.com/...">
+                </div>
+              </div>
+            </div>
+
+            <div class="save-bar">
+              <span class="save-bar__hint"><svg class="icon" aria-hidden="true"><use href="#a-eye"></use></svg> После сохранения контакты обновятся в шапке, секции контактов, футере и JSON-LD.</span>
+              <div class="save-bar__actions">
+                <button class="btn btn--outline btn--sm" type="button" data-reset-section="contacts">Отменить</button>
+                <button class="btn btn--primary btn--sm" type="submit"><svg class="icon" aria-hidden="true"><use href="#a-save"></use></svg> Сохранить контакты</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- Заявки -->
+        <section class="admin-section" data-section="leads" aria-label="Заявки" hidden>
+          <div id="leads-section"></div>
+        </section>
+
+        <!-- Настройки -->
+        <section class="admin-section" data-section="settings" aria-label="Настройки" hidden>
+          <form id="settings-form" novalidate>
+            <div class="apanel">
+              <div class="apanel__head">
+                <div>
+                  <h2>Канал доставки заявок <span class="tag tag--mock">мок</span></h2>
+                  <p>Выберите, куда будут уходить заявки с сайта после подключения сервера. В прототипе доставка не выполняется — заявки видны только в разделе «Заявки».</p>
+                </div>
+              </div>
+              <div class="apanel__body">
+                <div class="channel-grid" role="radiogroup" aria-label="Канал доставки заявок">
+                  <label class="channel-card" data-channel-card="max">
+                    <input class="sr-only" type="radio" name="notify-channel" value="max">
+                    <span class="channel-card__top">
+                      <span class="channel-card__icon channel-card__icon--max"><svg class="icon" aria-hidden="true"><use href="#a-max"></use></svg></span>
+                      <span class="channel-card__check"><svg class="icon" aria-hidden="true"><use href="#a-check"></use></svg></span>
+                    </span>
+                    <strong>MAX</strong>
+                    <small>Национальный мессенджер. Рекомендуем как основной канал для оперативных заявок.</small>
+                    <span class="channel-card__tag">Рекомендуется</span>
+                  </label>
+                  <label class="channel-card" data-channel-card="email">
+                    <input class="sr-only" type="radio" name="notify-channel" value="email">
+                    <span class="channel-card__top">
+                      <span class="channel-card__icon"><svg class="icon" aria-hidden="true"><use href="#a-mail"></use></svg></span>
+                      <span class="channel-card__check"><svg class="icon" aria-hidden="true"><use href="#a-check"></use></svg></span>
+                    </span>
+                    <strong>Email</strong>
+                    <small>Корпоративная почта на российском домене. Подходит как резервный канал и для документов.</small>
+                    <span class="channel-card__tag channel-card__tag--neutral">Резерв</span>
+                  </label>
+                  <label class="channel-card" data-channel-card="telegram">
+                    <input class="sr-only" type="radio" name="notify-channel" value="telegram">
+                    <span class="channel-card__top">
+                      <span class="channel-card__icon channel-card__icon--tg"><svg class="icon" aria-hidden="true"><use href="#a-chat"></use></svg></span>
+                      <span class="channel-card__check"><svg class="icon" aria-hidden="true"><use href="#a-check"></use></svg></span>
+                    </span>
+                    <strong>Telegram</strong>
+                    <small>Только после юридической проверки: мессенджер ограничен в РФ, есть риски по 152-ФЗ и доставляемости.</small>
+                    <span class="channel-card__tag channel-card__tag--warn">Не рекомендуется</span>
+                  </label>
+                </div>
+
+                <div class="agrid agrid--2 channel-fields">
+                  <div class="afield">
+                    <label for="s-email">Email для заявок</label>
+                    <input id="s-email" type="email" data-settings="email" placeholder="info@printservice-krd.ru" autocomplete="off">
+                  </div>
+                  <div class="afield">
+                    <label for="s-max">Получатель в MAX</label>
+                    <input id="s-max" type="text" data-settings="maxDestination" placeholder="PrintService · отдел заявок" autocomplete="off">
+                  </div>
+                  <div class="afield afield--wide">
+                    <label for="s-tg">Telegram: чат / бот для уведомлений</label>
+                    <input id="s-tg" type="text" data-settings="telegramDestination" placeholder="@printservice_bot · chat_id" autocomplete="off">
+                    <small class="ahint">Поле неактивно, пока выбран другой канал. Не отправляйте в Telegram персональные данные клиентов без правовой проверки.</small>
+                  </div>
+                </div>
+
+                <div class="acallout acallout--warn" id="tg-warning" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#a-alert"></use></svg>
+                  <div><strong>Telegram в РФ ограничен.</strong> Используйте только после проверки юристом: для ПДн клиентов безопаснее MAX, корпоративная почта или CRM на сервере в РФ.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="apanel">
+              <div class="apanel__head">
+                <div>
+                  <h2>Калькулятор стоимости</h2>
+                  <p>Текст-примечание выводится под предварительным расчётом. Сами цены и услуги редактируются в разделе «Цены и услуги».</p>
+                </div>
+              </div>
+              <div class="apanel__body">
+                <div class="afield">
+                  <label for="s-disclaimer">Примечание под расчётом</label>
+                  <textarea id="s-disclaimer" rows="3" data-settings="disclaimer" placeholder="Расчёт предварительный..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="save-bar">
+              <span class="save-bar__hint"><svg class="icon" aria-hidden="true"><use href="#a-alert"></use></svg> Прототип: реальная отправка уведомлений не выполняется.</span>
+              <div class="save-bar__actions">
+                <button class="btn btn--outline btn--sm" type="button" data-reset-section="settings">Отменить</button>
+                <button class="btn btn--primary btn--sm" type="submit"><svg class="icon" aria-hidden="true"><use href="#a-save"></use></svg> Сохранить настройки</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="apanel">
+            <div class="apanel__head">
+              <div>
+                <h2>Данные прототипа</h2>
+                <p>Всё хранится в localStorage браузера под ключом <code>printservice_data_v1</code>. Сброс вернёт демо-цены, контакты, отзывы и заявки.</p>
+              </div>
+            </div>
+            <div class="apanel__body">
+              <div class="data-actions">
+                <button class="btn btn--outline btn--sm" type="button" id="backup-btn"><svg class="icon" aria-hidden="true"><use href="#a-download"></use></svg> Скачать резервную копию (JSON)</button>
+                <button class="btn btn--danger-outline btn--sm" type="button" id="reset-demo-btn"><svg class="icon" aria-hidden="true"><use href="#a-refresh"></use></svg> Сбросить демо-данные</button>
+              </div>
+              <div class="acallout">
+                <svg class="icon" aria-hidden="true"><use href="#a-shield"></use></svg>
+                <div><strong>Как будет в продакшене.</strong> Отдельный поддомен админки (noindex), вход через 2FA/Passkey, роли и аудит действий, сервер и БД в РФ, заявки сохраняются на сервере и дублируются в MAX / на почту. Редактирование — только через валидируемые поля, без произвольного HTML/JS.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Диалог подтверждения -->
+  <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="confirm-dialog__card">
+      <span class="confirm-dialog__icon" id="confirm-icon"><svg class="icon" aria-hidden="true"><use href="#a-alert"></use></svg></span>
+      <h2 id="confirm-title">Подтвердите действие</h2>
+      <p id="confirm-text"></p>
+      <div class="confirm-dialog__actions">
+        <button class="btn btn--outline btn--sm" type="button" data-confirm-no>Отмена</button>
+        <button class="btn btn--primary btn--sm" type="button" data-confirm-yes id="confirm-yes">Подтвердить</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-root" id="admin-toasts" aria-live="polite"></div>
+</body>
+</html>

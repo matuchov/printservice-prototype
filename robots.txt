@@ -1,0 +1,11 @@
+# PrintService — robots.txt (прототип)
+# Перед публикацией замените домен в Sitemap на реальный.
+
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin/
+# UTM-метки не закрываем от обхода: canonical + Clean-param склеивают дубли
+Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&yclid&ysclid /
+
+Sitemap: https://printservice-krd.ru/sitemap.xml

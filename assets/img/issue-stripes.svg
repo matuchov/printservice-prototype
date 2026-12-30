@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Полосы при печати">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef4fd"/>
+      <stop offset="1" stop-color="#d9e5f6"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef3fa"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#243352"/>
+      <stop offset="1" stop-color="#0d1628"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="12" stdDeviation="11" flood-color="#17325c" flood-opacity="0.2"/>
+    </filter>
+    <clipPath id="pageClip">
+      <rect x="0" y="0" width="164" height="204" rx="8"/>
+    </clipPath>
+  </defs>
+
+  <rect width="400" height="260" rx="26" fill="url(#bg)"/>
+  <circle cx="346" cy="44" r="82" fill="#ffffff" opacity="0.4"/>
+  <circle cx="34" cy="224" r="80" fill="#c4d8f3" opacity="0.5"/>
+
+  <!-- верхняя часть принтера -->
+  <g filter="url(#shadow)">
+    <rect x="252" y="58" width="122" height="58" rx="14" fill="url(#dark)"/>
+    <rect x="268" y="72" width="58" height="8" rx="4" fill="#506688" opacity="0.75"/>
+    <rect x="336" y="68" width="28" height="16" rx="5" fill="#3d7bf0"/>
+    <circle cx="346" cy="76" r="2.4" fill="#b9f3d4"/>
+    <rect x="238" y="104" width="142" height="44" rx="12" fill="url(#paper)" stroke="#c7d5e6"/>
+    <rect x="256" y="133" width="106" height="7" rx="3.5" fill="#aebfd6"/>
+  </g>
+
+  <!-- лист с полосами -->
+  <g transform="rotate(-7 176 134)" filter="url(#shadow)">
+    <g clip-path="url(#pageClip)" transform="translate(94 34)">
+      <rect x="0" y="0" width="164" height="204" fill="url(#paper)"/>
+      <rect x="20" y="24" width="76" height="9" rx="3" fill="#1c2b47"/>
+      <rect x="20" y="42" width="118" height="4" rx="2" fill="#c3d1e3"/>
+      <rect x="20" y="52" width="96" height="4" rx="2" fill="#c3d1e3"/>
+
+      <!-- дефекты печати -->
+      <rect x="0" y="74" width="164" height="13" fill="#142440"/>
+      <rect x="0" y="92" width="164" height="5" fill="#2f7df6"/>
+      <rect x="0" y="103" width="164" height="8" fill="#142440" opacity="0.82"/>
+      <rect x="0" y="116" width="164" height="4" fill="#8fb4ee"/>
+      <rect x="0" y="126" width="164" height="15" fill="#142440" opacity="0.9"/>
+      <rect x="0" y="147" width="164" height="5" fill="#2f7df6" opacity="0.85"/>
+      <rect x="0" y="158" width="164" height="8" fill="#142440" opacity="0.5"/>
+
+      <rect x="20" y="178" width="64" height="4" rx="2" fill="#c3d1e3"/>
+    </g>
+  </g>
+
+  <!-- лупа/акцент -->
+  <g filter="url(#shadow)">
+    <circle cx="302" cy="196" r="34" fill="#ffffff" stroke="#2f7df6" stroke-width="5"/>
+    <path d="M326 220 L348 244" stroke="#2f7df6" stroke-width="7" stroke-linecap="round"/>
+    <rect x="284" y="184" width="36" height="6" rx="3" fill="#142440"/>
+    <rect x="284" y="196" width="36" height="4" rx="2" fill="#2f7df6"/>
+    <rect x="284" y="205" width="24" height="4" rx="2" fill="#142440" opacity="0.5"/>
+  </g>
+
+  <circle cx="64" cy="58" r="5" fill="#7aa9f7" opacity="0.75"/>
+  <circle cx="214" cy="46" r="4" fill="#2f7df6" opacity="0.55"/>
+</svg>

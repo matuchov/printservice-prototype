@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Правовая информация: политика, согласие на обработку ПДн, гарантия — PrintService</title>
+  <meta name="description" content="Политика обработки персональных данных, текст согласия на обработку ПДн и условия гарантии сервисного центра PrintService в Краснодаре. Демо-документы прототипа.">
+  <meta name="theme-color" content="#1f6feb">
+  <link rel="canonical" href="https://printservice-krd.ru/legal.html">
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* ----------------------------------------------------------------------
+       Страница правовых документов (использует базовые стили styles.css)
+       ---------------------------------------------------------------------- */
+    body.legal-page {
+      padding-bottom: 0;
+      background:
+        radial-gradient(900px 420px at 8% 0%, rgba(47, 125, 246, 0.09), transparent 62%),
+        var(--bg);
+    }
+
+    .legal-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: var(--header-h);
+    }
+    .legal-header__actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .legal-header__phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 6px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .legal-header__phone .icon { width: 18px; height: 18px; color: var(--blue); }
+    .legal-header__phone:hover { color: var(--blue-dark); }
+
+    /* Hero */
+    .legal-hero {
+      padding: 44px 0 30px;
+    }
+    .legal-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .legal-breadcrumb a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      color: var(--blue-dark);
+      font-weight: 700;
+      border-radius: 8px;
+    }
+    .legal-breadcrumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .legal-breadcrumb .icon { width: 15px; height: 15px; }
+    .legal-breadcrumb span[aria-hidden] { color: #9aabc2; }
+
+    .legal-hero h1 {
+      margin-top: 14px;
+      font-size: clamp(32px, 4.6vw, 46px);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      max-width: 760px;
+    }
+    .legal-hero__lead {
+      margin-top: 14px;
+      max-width: 680px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .legal-demo-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 22px;
+      max-width: 860px;
+      padding: 15px 17px;
+      border-radius: 18px;
+      background: #fff8ea;
+      border: 1px solid #f3dcae;
+      color: #7a5311;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .legal-demo-note__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex: none;
+      border-radius: 11px;
+      background: #fff;
+      color: var(--amber-ink);
+      box-shadow: 0 6px 14px rgba(150, 96, 10, 0.12);
+    }
+    .legal-demo-note__icon .icon { width: 18px; height: 18px; }
+    .legal-demo-note strong { display: block; color: #5f3f07; font-weight: 800; font-size: 14.5px; }
+    .legal-demo-note p { margin-top: 2px; }
+
+    /* Layout */
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 268px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      padding: 14px 0 84px;
+    }
+
+    .legal-aside {
+      position: sticky;
+      top: calc(var(--header-h) + 20px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .legal-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px;
+      border-radius: 22px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+    .legal-nav__title {
+      padding: 8px 12px 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7e8fa8;
+    }
+    .legal-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #3d516e;
+      transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+    }
+    .legal-nav a .icon { width: 18px; height: 18px; flex: none; color: #7b93b8; transition: color 0.18s var(--ease); }
+    .legal-nav a:hover { background: #f4f8ff; color: var(--ink); }
+    .legal-nav a.is-active { background: var(--blue-soft); color: var(--blue-dark); }
+    .legal-nav a.is-active .icon { color: var(--blue-dark); }
+
+    .legal-aside__help {
+      padding: 18px;
+      border-radius: 22px;
+      background:
+        radial-gradient(220px 160px at 100% 0%, rgba(47, 125, 246, 0.32), transparent 70%),
+        linear-gradient(160deg, #16243f 0%, #0f1a2e 70%);
+      color: #c3d1e6;
+      box-shadow: 0 18px 40px rgba(12, 26, 52, 0.18);
+    }
+    .legal-aside__help strong { display: block; color: #fff; font-size: 15px; font-weight: 800; line-height: 1.3; }
+    .legal-aside__help p { margin-top: 6px; font-size: 13px; line-height: 1.5; color: #a9bad4; }
+    .legal-aside__contacts { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
+    .legal-aside__contacts a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+    }
+    .legal-aside__contacts a .icon { width: 16px; height: 16px; color: #8fb8ff; flex: none; }
+    .legal-aside__contacts a:hover { color: #9fc4ff; }
+
+    /* Документы */
+    .legal-docs { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+
+    .legal-doc {
+      scroll-margin-top: calc(var(--header-h) + 20px);
+      padding: 34px 38px 30px;
+      border-radius: 28px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 34px rgba(18, 42, 82, 0.06);
+    }
+    .legal-doc__head {
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e9eff7;
+    }
+    .legal-doc__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .legal-doc__title {
+      margin-top: 12px;
+      font-size: clamp(24px, 2.7vw, 30px);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .legal-doc__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .legal-doc__meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .legal-doc__meta .icon { width: 15px; height: 15px; color: #7b93b8; }
+
+    .legal-doc__body { padding-top: 8px; }
+    .legal-doc__body > p,
+    .legal-doc__body > ul,
+    .legal-doc__body > ol { margin-top: 12px; font-size: 15.5px; line-height: 1.68; color: #33455f; }
+    .legal-doc__body strong { font-weight: 800; color: var(--ink); }
+    .legal-doc__body a:not(.legal-doc__btn) {
+      color: var(--blue-dark);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(23, 87, 201, 0.35);
+      overflow-wrap: anywhere;
+    }
+    .legal-doc__body a:not(.legal-doc__btn):hover { text-decoration-color: currentColor; }
+
+    .legal-doc h3 {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 26px;
+      font-size: 18px;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.012em;
+    }
+    .legal-doc h3 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      margin-top: -2px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .legal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .legal-list li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: #33455f;
+    }
+    .legal-list li::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 9px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue-bright);
+      box-shadow: 0 0 0 4px rgba(47, 125, 246, 0.14);
+    }
+    .legal-list--check li::before {
+      left: 1px;
+      top: 3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 9px 9px no-repeat;
+      box-shadow: none;
+    }
+    .legal-list--warn li::before { background: var(--amber); box-shadow: 0 0 0 4px rgba(246, 167, 35, 0.16); }
+
+    .legal-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #f4f8fd;
+      border: 1px solid #dfe9f6;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #465b78;
+    }
+    .legal-callout .icon { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--blue); }
+    .legal-callout--amber { background: #fff8ea; border-color: #f3dcae; color: #76521a; }
+    .legal-callout--amber .icon { color: #d98a12; }
+    .legal-callout strong { color: inherit; font-weight: 800; }
+
+    .legal-contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .legal-contact-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: #f7faff;
+      border: 1px solid #e2ebf7;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+      transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+    }
+    a.legal-contact-tile:hover { border-color: #b7cff3; background: #fff; }
+    .legal-contact-tile .icon { width: 18px; height: 18px; flex: none; color: var(--blue); }
+    .legal-contact-tile small { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+
+    .legal-doc__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px dashed #dfe7f2;
+      font-size: 12.5px;
+      color: #7e8fa8;
+    }
+    .legal-doc__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 0 15px;
+      border-radius: 11px;
+      border: 1.5px solid var(--line-strong);
+      background: #fff;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background-color 0.18s var(--ease);
+    }
+    .legal-doc__btn .icon { width: 16px; height: 16px; }
+    .legal-doc__btn:hover { border-color: var(--blue); color: var(--blue-dark); background: #f7faff; }
+
+    .legal-end {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 18px 22px;
+      border-radius: 20px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .legal-end strong { color: var(--ink); }
+
+    @media (max-width: 1020px) {
+      .legal-layout { grid-template-columns: 236px minmax(0, 1fr); gap: 20px; }
+      .legal-doc { padding: 28px 26px 24px; }
+    }
+    @media (max-width: 860px) {
+      .legal-layout { grid-template-columns: 1fr; gap: 16px; padding-bottom: 56px; }
+      .legal-aside { position: static; order: 0; }
+      .legal-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 8px;
+        border-radius: 18px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+      }
+      .legal-nav__title { display: none; }
+      .legal-nav a { flex: none; min-height: 44px; padding: 8px 13px; font-size: 13.5px; border-radius: 12px; white-space: nowrap; }
+      .legal-aside__help { display: none; }
+    }
+    @media (max-width: 760px) {
+      .legal-header__phone span { display: none; }
+      .legal-header__phone { width: 42px; justify-content: center; border-radius: 12px; background: var(--blue-soft); }
+      .legal-hero { padding: 26px 0 20px; }
+      .legal-hero__lead { font-size: 15.5px; }
+      .legal-demo-note { padding: 13px 14px; border-radius: 16px; font-size: 13.5px; }
+      .legal-doc { padding: 22px 18px 20px; border-radius: 22px; }
+      .legal-doc__body > p, .legal-list li { font-size: 15px; }
+      .legal-doc h3 { font-size: 17px; margin-top: 22px; }
+      .legal-contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .legal-header .logo__mark { width: 38px; height: 38px; }
+      .legal-header .logo__text strong { font-size: 17px; }
+      .legal-header__actions .btn--outline { display: none; }
+      .legal-header__actions .btn--outline-dark { height: 42px; padding: 0 14px; font-size: 13.5px; }
+    }
+  </style>
+</head>
+<body class="legal-page">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- SVG-спрайт -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="l-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="l-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="l-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="l-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="l-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="l-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="l-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="l-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="l-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="l-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="l-external" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+  </svg>
+
+  <!-- Шапка -->
+  <header class="site-header legal-header" id="top">
+    <div class="container legal-header__inner">
+      <a class="logo" href="index.html" aria-label="PrintService — на главную">
+        <svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGradL" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3b8bff"/><stop offset="1" stop-color="#175cd3"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#logoGradL)"/>
+          <g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 27V21a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v6"/>
+            <rect x="13" y="27" width="38" height="20" rx="6" fill="#fff" stroke="none"/>
+            <path d="M22 47h20v5H22z" fill="#fff" stroke="none"/>
+            <path d="M25 35h14" stroke="#2f7df6"/>
+          </g>
+        </svg>
+        <span class="logo__text">
+          <strong>PrintService</strong>
+          <span>Сервисный центр</span>
+        </span>
+      </a>
+
+      <div class="legal-header__actions">
+        <a class="legal-header__phone" href="tel:+78611234567" data-ps-phone-link aria-label="Позвонить в сервисный центр">
+          <svg class="icon" aria-hidden="true"><use href="#l-phone"></use></svg>
+          <span data-ps-phone>+7 (861) 123-45-67</span>
+        </a>
+        <a class="btn btn--outline btn--sm" href="index.html">На главную</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Заголовок -->
+    <section class="legal-hero">
+      <div class="container">
+        <nav class="legal-breadcrumb" aria-label="Хлебные крошки">
+          <a href="index.html"><svg class="icon" aria-hidden="true"><use href="#l-arrow-left"></use></svg> Главная</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Правовая информация</span>
+        </nav>
+
+        <span class="eyebrow">Документы сервисного центра</span>
+        <h1>Правовая информация</h1>
+        <p class="legal-hero__lead">Политика обработки персональных данных, текст согласия для форм на сайте и условия гарантии на ремонт принтеров и МФУ. Документы относятся к сайту PrintService в Краснодаре.</p>
+
+        <div class="legal-demo-note" role="note">
+          <span class="legal-demo-note__icon"><svg class="icon" aria-hidden="true"><use href="#l-alert"></use></svg></span>
+          <div>
+            <strong>Демо-документы прототипа — требуется проверка юристом</strong>
+            <p>Тексты ниже — типовой шаблон для прототипа, а не юридическая консультация. Реквизиты <span data-ps-legal-name>ООО «Рога и копыта»</span> и контакты — заглушки. Перед публикацией документы должен проверить юрист с учётом фактических процессов компании, а данные в них — совпадать с реальной политикой сервиса.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container legal-layout">
+      <!-- Боковая навигация -->
+      <aside class="legal-aside" aria-label="Навигация по документам">
+        <nav class="legal-nav" aria-label="Документы на странице">
+          <span class="legal-nav__title">На этой странице</span>
+          <a href="#privacy" data-legal-link="privacy" aria-current="true">
+            <svg class="icon" aria-hidden="true"><use href="#l-shield"></use></svg>
+            <span>Политика обработки ПДн</span>
+          </a>
+          <a href="#consent" data-legal-link="consent">
+            <svg class="icon" aria-hidden="true"><use href="#l-doc"></use></svg>
+            <span>Согласие на обработку ПДн</span>
+          </a>
+          <a href="#warranty" data-legal-link="warranty">
+            <svg class="icon" aria-hidden="true"><use href="#l-clock"></use></svg>
+            <span>Условия гарантии</span>
+          </a>
+        </nav>
+
+        <div class="legal-aside__help">
+          <strong>Вопросы по документам?</strong>
+          <p>Напишите или позвоните — объясним, какие данные нужны для ремонта и как они используются.</p>
+          <div class="legal-aside__contacts">
+            <a href="tel:+78611234567" data-ps-phone-link><svg class="icon" aria-hidden="true"><use href="#l-phone"></use></svg><span data-ps-phone>+7 (861) 123-45-67</span></a>
+            <a href="mailto:info@printservice-krd.ru" data-ps-email-link><svg class="icon" aria-hidden="true"><use href="#l-mail"></use></svg><span data-ps-email>info@printservice-krd.ru</span></a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="legal-docs">
+
+        <!-- ============================================================ -->
+        <!-- 01. Политика обработки персональных данных                   -->
+        <!-- ============================================================ -->
+        <article class="legal-doc" id="privacy" aria-labelledby="privacy-title">
+          <header class="legal-doc__head">
+            <span class="legal-doc__label">Документ 01 · Политика</span>
+            <h2 class="legal-doc__title" id="privacy-title">Политика в отношении обработки персональных данных</h2>
+            <div class="legal-doc__meta">
+              <span><svg class="icon" aria-hidden="true"><use href="#l-clock"></use></svg> Редакция 1.0 (демо) · 30 декабря 2026 г.</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#l-shield"></use></svg> 152-ФЗ «О персональных данных»</span>
+            </div>
+          </header>
+
+          <div class="legal-doc__body">
+            <h3><span class="num">1</span> Общие положения</h3>
+            <p>Настоящая Политика определяет порядок обработки персональных данных и меры по обеспечению их безопасности, предпринимаемые <strong data-ps-legal-name>ООО «Рога и копыта»</strong> (ИНН <span data-ps-legal-inn>0000000000</span>, ОГРН <span data-ps-legal-ogrn>0000000000000</span>, адрес: <span data-ps-legal-address>г. Краснодар, ул. Примерная, д. 1</span>; далее — <strong>Оператор</strong>).</p>
+            <p>Политика разработана в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» и иными нормативными правовыми актами Российской Федерации в области персональных данных.</p>
+            <p>Политика применяется ко всей информации о посетителях сайта <strong>printservice-krd.ru</strong> (далее — Сайт), которую Оператор может получить через формы обратного звонка, калькулятор стоимости, форму заявки, а также с использованием файлов cookie и сервисов веб-аналитики.</p>
+            <p>Отправляя данные через формы Сайта, пользователь подтверждает, что ознакомился с Политикой. Обработка персональных данных, требующая согласия, начинается только после проставления отдельной отметки в соответствующем поле формы.</p>
+
+            <h3><span class="num">2</span> Основные понятия</h3>
+            <ul class="legal-list">
+              <li><strong>Персональные данные</strong> — любая информация, относящаяся прямо или косвенно к определённому или определяемому физическому лицу (субъекту персональных данных).</li>
+              <li><strong>Обработка персональных данных</strong> — любое действие (операция) или совокупность действий с персональными данными, совершаемых с использованием средств автоматизации или без них.</li>
+              <li><strong>Оператор</strong> — лицо, самостоятельно или совместно с другими лицами организующее и (или) осуществляющее обработку персональных данных, а также определяющее цели и состав обрабатываемых данных.</li>
+              <li><strong>Обезличивание</strong> — действия, в результате которых невозможно определить принадлежность персональных данных конкретному субъекту.</li>
+              <li><strong>Уничтожение</strong> — действия, в результате которых персональные данные уничтожаются безвозвратно с невозможностью дальнейшего восстановления.</li>
+            </ul>
+
+            <h3><span class="num">3</span> Цели обработки персональных данных</h3>
+            <ul class="legal-list">
+              <li>обратный звонок и консультирование по услугам ремонта и обслуживания принтеров и МФУ;</li>
+              <li>расчёт предварительной стоимости, приём и обработка заявок;</li>
+              <li>заключение и исполнение договора на ремонт или обслуживание техники, включая гарантийные обращения;</li>
+              <li>ответы на обращения, уточнение деталей заказа и информирование о готовности устройства;</li>
+              <li>ведение обезличенной статистики посещаемости и улучшение работы Сайта;</li>
+              <li>исполнение обязанностей, предусмотренных законодательством Российской Федерации.</li>
+            </ul>
+
+            <h3><span class="num">4</span> Правовые основания обработки</h3>
+            <ul class="legal-list">
+              <li>согласие субъекта персональных данных на обработку его персональных данных, выраженное отдельным действием — проставлением отметки в форме на Сайте;</li>
+              <li>необходимость заключения и исполнения договора, стороной которого является субъект персональных данных;</li>
+              <li>необходимость исполнения обязанностей, возложенных на Оператора законодательством Российской Федерации (в том числе в сфере бухгалтерского учёта, защиты прав потребителей, гарантийных обязательств).</li>
+            </ul>
+
+            <h3><span class="num">5</span> Состав обрабатываемых данных и источники</h3>
+            <ul class="legal-list">
+              <li><strong>Данные, которые пользователь указывает сам:</strong> имя (как к нему обращаться), номер телефона, адрес электронной почты, комментарий к заявке, модель и описание неисправности техники, предпочтительное место ремонта, а также адрес для выезда мастера, если пользователь его указал.</li>
+              <li><strong>Технические данные, передаваемые автоматически:</strong> IP-адрес, сведения о браузере и устройстве, файлы cookie, дата и время посещения, страницы и действия на Сайте, обезличенные данные систем веб-аналитики.</li>
+              <li>Оператор не обрабатывает специальные категории персональных данных, биометрические персональные данные, а также не запрашивает данные документов, удостоверяющих личность, если это не требуется для исполнения договора или закона.</li>
+            </ul>
+
+            <h3><span class="num">6</span> Порядок и условия обработки</h3>
+            <ul class="legal-list">
+              <li>Обработка осуществляется смешанным способом: с использованием средств автоматизации и без них, включая сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (предоставление, доступ), обезличивание, блокирование, удаление и уничтожение.</li>
+              <li>Запись, систематизация, накопление, хранение и уточнение персональных данных граждан Российской Федерации осуществляются с использованием баз данных, находящихся на территории Российской Федерации.</li>
+              <li>Персональные данные хранятся не дольше, чем этого требуют цели обработки, либо до отзыва согласия. Документы, связанные с ремонтом и гарантией, могут храниться в течение сроков, установленных законодательством Российской Федерации; по истечении срока хранения данные уничтожаются или обезличиваются.</li>
+              <li>Оператор не продаёт персональные данные и не передаёт их третьим лицам, за исключением: лиц, действующих по поручению Оператора и обеспечивающих работу Сайта и коммуникацию (хостинг-провайдер на территории РФ, провайдер корпоративной почты, мессенджер MAX, CRM-система), при условии соблюдения конфиденциальности; случаев, прямо предусмотренных законодательством Российской Федерации.</li>
+              <li>Трансграничная передача персональных данных не осуществляется.</li>
+            </ul>
+
+            <h3><span class="num">7</span> Файлы cookie и веб-аналитика</h3>
+            <ul class="legal-list">
+              <li>Сайт использует файлы cookie, необходимые для работы интерфейса, и обезличенные данные систем веб-аналитики (Яндекс Метрика) для оценки удобства и улучшения Сайта.</li>
+              <li>В системе веб-аналитики настраивается маскирование полей ввода, чтобы в отчёты и записи Вебвизора не попадали персональные данные, которые пользователь вводит в формы.</li>
+              <li>Пользователь может отключить cookie в настройках браузера; при этом отдельные функции Сайта (например, калькулятор или сохранение заявки) могут работать некорректно.</li>
+            </ul>
+
+            <h3><span class="num">8</span> Права субъекта персональных данных</h3>
+            <ul class="legal-list">
+              <li>получать сведения об обработке своих персональных данных, включая информацию о целях, способах, сроках обработки и лицах, которым данные могут быть переданы;</li>
+              <li>требовать уточнения, блокирования или уничтожения своих персональных данных, если они являются неполными, устаревшими, неточными, незаконно полученными или не являются необходимыми для заявленной цели;</li>
+              <li>отозвать согласие на обработку персональных данных в любой момент;</li>
+              <li>обжаловать действия или бездействие Оператора в уполномоченном органе по защите прав субъектов персональных данных (Роскомнадзор) или в суде.</li>
+            </ul>
+            <p>Запрос или отзыв согласия направляется в свободной форме на адрес электронной почты <a href="mailto:info@printservice-krd.ru" data-ps-email-link><span data-ps-email>info@printservice-krd.ru</span></a> или на почтовый адрес Оператора. Оператор отвечает в течение 10 рабочих дней с даты получения запроса; срок может быть продлён по основаниям, предусмотренным законом, с уведомлением заявителя.</p>
+
+            <h3><span class="num">9</span> Меры по защите персональных данных</h3>
+            <ul class="legal-list">
+              <li>назначение лица, ответственного за организацию обработки персональных данных;</li>
+              <li>принятие локальных нормативных актов и ограничение доступа сотрудников к данным по принципу минимальной необходимости, ролевая модель доступа;</li>
+              <li>применение организационных и технических мер: защищённое соединение HTTPS, парольная политика, двухфакторная аутентификация при доступе к административной панели, резервное копирование, журналирование действий;</li>
+              <li>оценка вреда, который может быть причинён субъектам персональных данных, и уведомление Роскомнадзора об обработке персональных данных в установленные законом сроки;</li>
+              <li>уведомление уполномоченного органа об инцидентах безопасности в сроки, установленные законодательством Российской Федерации.</li>
+            </ul>
+
+            <h3><span class="num">10</span> Заключительные положения</h3>
+            <p>Политика действует бессрочно до замены её новой редакцией. Актуальная версия всегда доступна на этой странице. Оператор вправе вносить изменения в Политику; новая редакция вступает в силу с момента публикации, если иное не предусмотрено самой редакцией.</p>
+            <p>По вопросам обработки персональных данных обращайтесь: <span data-ps-email>info@printservice-krd.ru</span>, <span data-ps-phone>+7 (861) 123-45-67</span>, адрес: <span data-ps-address>г. Краснодар, ул. Примерная, д. 1</span>.</p>
+
+            <div class="legal-callout">
+              <svg class="icon" aria-hidden="true"><use href="#l-alert"></use></svg>
+              <div><strong>Что проверить юристу:</strong> фактические цели и сроки хранения, состав используемых сервисов (хостинг, почта, MAX, CRM, Яндекс Метрика), наличие уведомления в Роскомнадзоре, назначение ответственного и полный перечень мер защиты. В прототипе часть процессов ещё не реализована.</div>
+            </div>
+          </div>
+
+          <footer class="legal-doc__foot">
+            <span>Редакция 1.0 (демо) · вступает в силу с момента публикации на Сайте</span>
+            <a class="legal-doc__btn" href="#consent">Согласие на обработку ПДн <svg class="icon" aria-hidden="true"><use href="#l-arrow-left" style="transform: rotate(180deg); transform-origin: center;"></use></svg></a>
+          </footer>
+        </article>
+
+        <!-- ============================================================ -->
+        <!-- 02. Согласие на обработку персональных данных                 -->
+        <!-- ============================================================ -->
+        <article class="legal-doc" id="consent" aria-labelledby="consent-title">
+          <header class="legal-doc__head">
+            <span class="legal-doc__label">Документ 02 · Согласие</span>
+            <h2 class="legal-doc__title" id="consent-title">Согласие на обработку персональных данных</h2>
+            <div class="legal-doc__meta">
+              <span><svg class="icon" aria-hidden="true"><use href="#l-clock"></use></svg> Редакция 1.0 (демо) · 30 декабря 2026 г.</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#l-doc"></use></svg> Отдельное согласие для форм на сайте</span>
+            </div>
+          </header>
+
+          <div class="legal-doc__body">
+            <p>Проставляя отметку в поле <strong>«Даю согласие на обработку персональных данных в соответствии с согласием»</strong> и нажимая кнопку отправки формы на Сайте, я — субъект персональных данных — свободно, своей волей и в своём интересе даю согласие <strong data-ps-legal-name>ООО «Рога и копыта»</strong> (ИНН <span data-ps-legal-inn>0000000000</span>, ОГРН <span data-ps-legal-ogrn>0000000000000</span>, адрес: <span data-ps-legal-address>г. Краснодар, ул. Примерная, д. 1</span>; далее — <strong>Оператор</strong>) на обработку моих персональных данных на следующих условиях.</p>
+            <p>Согласие даётся отдельно от иных документов и согласий, является конкретным, предметным, информированным, сознательным и однозначным. Согласие оформляется в электронной форме и признаётся равнозначным согласию, составленному на бумажном носителе.</p>
+
+            <h3><span class="num">1</span> Перечень персональных данных</h3>
+            <ul class="legal-list">
+              <li>имя, указанное в поле «Ваше имя» (или иное имя, под которым я обращаюсь);</li>
+              <li>номер телефона;</li>
+              <li>адрес электронной почты (если указан);</li>
+              <li>комментарий к заявке, сведения о модели, производителе и неисправности техники, предпочтительном месте ремонта, а также адрес выезда мастера (если указаны);</li>
+              <li>обезличенные технические данные, автоматически передаваемые при использовании Сайта: файлы cookie, IP-адрес, сведения о браузере и устройстве, дата и время посещения.</li>
+            </ul>
+
+            <h3><span class="num">2</span> Цели обработки</h3>
+            <ul class="legal-list">
+              <li>обратный звонок по моей заявке, консультирование по услугам ремонта и обслуживания принтеров и МФУ;</li>
+              <li>расчёт предварительной стоимости, приём и обработка моей заявки;</li>
+              <li>заключение и исполнение договора на ремонт или обслуживание техники, включая гарантийные обращения;</li>
+              <li>обратная связь по моему обращению, информирование о готовности устройства;</li>
+              <li>ведение обезличенной статистики и улучшение работы Сайта.</li>
+            </ul>
+
+            <h3><span class="num">3</span> Действия с персональными данными и способы обработки</h3>
+            <p>Я даю согласие на совершение Оператором следующих действий: сбор, запись, систематизация, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передача (предоставление, доступ) лицам, действующим по поручению Оператора, обезличивание, блокирование, удаление, уничтожение персональных данных.</p>
+            <p>Способ обработки — смешанный: с использованием средств автоматизации и без их использования.</p>
+
+            <h3><span class="num">4</span> Передача данных третьим лицам</h3>
+            <p>Я согласен(на), что мои персональные данные могут передаваться лицам, действующим по поручению Оператора и обеспечивающим работу Сайта и связь со мной: хостинг-провайдеру на территории РФ, провайдеру корпоративной электронной почты, мессенджеру MAX, CRM-системе. Передача осуществляется в объёме, необходимом для достижения целей обработки, при условии соблюдения такими лицами конфиденциальности и требований законодательства о персональных данных. Трансграничная передача не осуществляется.</p>
+
+            <h3><span class="num">5</span> Срок действия согласия и порядок отзыва</h3>
+            <ul class="legal-list">
+              <li>Согласие действует до достижения целей обработки либо до его отзыва.</li>
+              <li>Согласие может быть отозвано мной в любой момент путём направления письменного уведомления Оператору на адрес электронной почты <a href="mailto:info@printservice-krd.ru" data-ps-email-link><span data-ps-email>info@printservice-krd.ru</span></a> или на почтовый адрес: <span data-ps-legal-address>г. Краснодар, ул. Примерная, д. 1</span>.</li>
+              <li>После получения отзыва Оператор прекращает обработку персональных данных и уничтожает их в срок, не превышающий 30 дней с даты поступления отзыва, за исключением случаев, когда обработка может быть продолжена без согласия по основаниям, предусмотренным законодательством Российской Федерации (например, хранение документов по договору и гарантии).</li>
+            </ul>
+
+            <h3><span class="num">6</span> Подтверждения</h3>
+            <ul class="legal-list legal-list--check">
+              <li>Я подтверждаю, что мне исполнилось 18 лет и я обладаю дееспособностью в полном объёме.</li>
+              <li>Указанные мной персональные данные являются достоверными и принадлежат мне.</li>
+              <li>Я ознакомлен(а) с <a href="#privacy">Политикой в отношении обработки персональных данных</a> и понимаю свои права.</li>
+              <li>Я понимаю, что отказ от предоставления согласия делает невозможной обработку моей заявки и обратный звонок.</li>
+            </ul>
+
+            <h3><span class="num">7</span> Фиксация согласия</h3>
+            <p>Факт предоставления согласия, его дата и время, версия текста согласия и Политики, а также источник (адрес страницы и формы) фиксируются в информационной системе Оператора. <strong>В демо-прототипе</strong> эти сведения сохраняются только в локальном хранилище браузера (localStorage) и не передаются на сервер.</p>
+
+            <div class="legal-callout legal-callout--amber">
+              <svg class="icon" aria-hidden="true"><use href="#l-alert"></use></svg>
+              <div><strong>Демо-текст.</strong> Перед публикацией согласие должен проверить юрист: актуальные требования к отдельному согласию, состав данных и сервисов, сроки и порядок отзыва, а также техническую реализацию фиксации согласия на сервере.</div>
+            </div>
+          </div>
+
+          <footer class="legal-doc__foot">
+            <span>Редакция 1.0 (демо) · применяется к формам обратного звонка и расчёта стоимости</span>
+            <a class="legal-doc__btn" href="index.html#calculator">Вернуться к расчёту <svg class="icon" aria-hidden="true"><use href="#l-external"></use></svg></a>
+          </footer>
+        </article>
+
+        <!-- ============================================================ -->
+        <!-- 03. Условия гарантии                                          -->
+        <!-- ============================================================ -->
+        <article class="legal-doc" id="warranty" aria-labelledby="warranty-title">
+          <header class="legal-doc__head">
+            <span class="legal-doc__label">Документ 03 · Гарантия</span>
+            <h2 class="legal-doc__title" id="warranty-title">Условия гарантии на ремонт и запасные части</h2>
+            <div class="legal-doc__meta">
+              <span><svg class="icon" aria-hidden="true"><use href="#l-clock"></use></svg> Редакция 1.0 (демо) · 30 декабря 2026 г.</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#l-check"></use></svg> Работы и установленные детали</span>
+            </div>
+          </header>
+
+          <div class="legal-doc__body">
+            <p>Настоящие Условия описывают порядок предоставления гарантии на работы и запасные части при ремонте принтеров и МФУ в сервисном центре PrintService. Конкретный срок гарантии и перечень выполненных работ указываются в документе о ремонте (акте, квитанции или чеке), который выдаётся после завершения работ.</p>
+
+            <h3><span class="num">1</span> Гарантийный срок</h3>
+            <ul class="legal-list">
+              <li>На выполненные работы — <strong>до 12 месяцев</strong> с даты выдачи устройства, если иной срок не указан в документе о ремонте.</li>
+              <li>На установленные новые запасные части — гарантия производителя или поставщика; срок указывается в документе о ремонте.</li>
+              <li>Гарантия действует при предъявлении документа о ремонте (акта, квитанции или чека).</li>
+            </ul>
+
+            <h3><span class="num">2</span> Что покрывает гарантия</h3>
+            <ul class="legal-list legal-list--check">
+              <li>повторное возникновение той же неисправности в течение гарантийного срока;</li>
+              <li>дефекты выполненной работы или установленной запасной части;</li>
+              <li>ошибки сборки и настройки, допущенные при ремонте.</li>
+            </ul>
+            <p>При наступлении гарантийного случая диагностика и устранение недостатка выполняются бесплатно. Срок проведения гарантийного ремонта — как правило, до 14 календарных дней с момента передачи устройства; если требуется заказ запасной части, срок может быть увеличен, о чём мы сообщим заранее.</p>
+
+            <h3><span class="num">3</span> Гарантия не распространяется</h3>
+            <ul class="legal-list legal-list--warn">
+              <li>на механические повреждения, следы воздействия жидкости, перепады напряжения, грозовые разряды и действия третьих лиц;</li>
+              <li>на случаи самостоятельного вскрытия, ремонта или вмешательства в устройство после нашего ремонта, а также ремонта в другом сервисе;</li>
+              <li>на неисправности, вызванные использованием несовместимых или некачественных расходных материалов (картриджей, чернил, бумаги) и неоригинальных запасных частей;</li>
+              <li>на естественный износ расходных материалов (тонер, чернила, бумага) и элементов с ограниченным ресурсом, если иное прямо не указано в документе о ремонте;</li>
+              <li>на нарушение правил эксплуатации, указанных в инструкции производителя, включая нестабильное электропитание, повышенную запылённость и несоответствующие условия окружающей среды;</li>
+              <li>на недостатки, о которых клиент был предупреждён до ремонта и которые не устранялись (например, износ узла, не входившего в объём работ).</li>
+            </ul>
+
+            <h3><span class="num">4</span> Порядок предъявления гарантии</h3>
+            <ul class="legal-list">
+              <li>Обратитесь по телефону <a href="tel:+78611234567" data-ps-phone-link><span data-ps-phone>+7 (861) 123-45-67</span></a>, по почте <a href="mailto:info@printservice-krd.ru" data-ps-email-link><span data-ps-email>info@printservice-krd.ru</span></a> или лично по адресу: <span data-ps-address>г. Краснодар, ул. Примерная, д. 1</span>.</li>
+              <li>Назовите дату ремонта, модель устройства и опишите возникшую проблему.</li>
+              <li>Передайте устройство вместе с документом о ремонте. Мастер проведёт диагностику и определит причину неисправности.</li>
+              <li>Если случай признан гарантийным — недостаток устраняется бесплатно. Если нет — мы предложим платный ремонт, стоимость и сроки которого согласуем с вами заранее.</li>
+            </ul>
+
+            <h3><span class="num">5</span> Прочие условия</h3>
+            <ul class="legal-list">
+              <li>Условия гарантии не ограничивают права потребителей, установленные Законом РФ от 07.02.1992 № 2300-1 «О защите прав потребителей».</li>
+              <li>Для юридических лиц гарантийные обязательства действуют в объёме, предусмотренном договором на ремонт или обслуживание.</li>
+              <li>Оператор вправе изменять настоящие Условия; к отношениям сторон применяется редакция, действовавшая на дату выполнения работ, если иное не согласовано сторонами.</li>
+            </ul>
+
+            <div class="legal-callout">
+              <svg class="icon" aria-hidden="true"><use href="#l-alert"></use></svg>
+              <div><strong>Что проверить юристу:</strong> реальные сроки гарантии по видам работ и деталям, порядок и сроки гарантийного ремонта, перечень исключений и форму документа о ремонте (акт, квитанция, заказ-наряд). Текст не должен противоречить фактической практике сервиса и Закону о защите прав потребителей.</div>
+            </div>
+          </div>
+
+          <footer class="legal-doc__foot">
+            <span>Редакция 1.0 (демо) · гарантийные сроки уточняются в документе о ремонте</span>
+            <a class="legal-doc__btn" href="#top"><svg class="icon" aria-hidden="true"><use href="#l-arrow-up"></use></svg> Наверх</a>
+          </footer>
+        </article>
+
+        <div class="legal-end">
+          <span><strong>Нужна помощь?</strong> Позвоните или напишите — подскажем по ремонту, срокам и гарантии.</span>
+          <a class="btn btn--primary btn--sm" href="index.html#calculator">Рассчитать стоимость</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Футер -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <a class="logo logo--light" href="index.html" aria-label="PrintService — на главную">
+          <svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#2f7df6"/>
+            <g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 27V21a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v6"/>
+              <rect x="13" y="27" width="38" height="20" rx="6" fill="#fff" stroke="none"/>
+              <path d="M22 47h20v5H22z" fill="#fff" stroke="none"/>
+              <path d="M25 35h14" stroke="#2f7df6"/>
+            </g>
+          </svg>
+          <span class="logo__text"><strong>PrintService</strong><span>Сервисный центр</span></span>
+        </a>
+        <nav class="footer__nav" aria-label="Навигация в подвале">
+          <a href="index.html#services">Услуги</a>
+          <a href="index.html#calculator">Цены</a>
+          <a href="index.html#about">О компании</a>
+          <a href="index.html#reviews">Отзывы</a>
+          <a href="index.html#contacts">Контакты</a>
+        </nav>
+      </div>
+
+      <div class="footer__mid">
+        <p class="footer__legal" data-ps-legal-line>ООО «Рога и копыта» · ИНН 0000000000 · ОГРН 0000000000000</p>
+        <nav class="footer__docs" aria-label="Правовая информация">
+          <a href="#privacy">Политика конфиденциальности</a>
+          <a href="#consent">Согласие на обработку ПДн</a>
+          <a href="#warranty">Условия гарантии</a>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span data-ps-year>2026</span> PrintService. Все права защищены.</span>
+        <span class="footer__demo">Демо-прототип · <a href="admin.html">Админ-панель</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js" defer></script>
+  <script src="store.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      var header = document.querySelector('.legal-header');
+      if (header) {
+        var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+
+      // Подстановка актуальных контактов и реквизитов из общего хранилища (как на лендинге)
+      if (window.PS) {
+        var data = PS.loadData();
+        var c = (data && data.contacts) || {};
+        var legal = c.legal || {};
+        var phoneRaw = c.phoneRaw || PS.normalizeRuPhone(c.phone) || '';
+        var each = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
+
+        each('[data-ps-phone]', function (el) { if (c.phone) el.textContent = c.phone; });
+        each('[data-ps-phone-link]', function (el) { if (phoneRaw) el.setAttribute('href', 'tel:' + phoneRaw); });
+        each('[data-ps-email]', function (el) { if (c.email) el.textContent = c.email; });
+        each('[data-ps-email-link]', function (el) { if (c.email) el.setAttribute('href', 'mailto:' + c.email); });
+        each('[data-ps-address]', function (el) { if (c.address) el.textContent = c.address; });
+        each('[data-ps-legal-name]', function (el) { if (legal.name) el.textContent = legal.name; });
+        each('[data-ps-legal-inn]', function (el) { if (legal.inn) el.textContent = legal.inn; });
+        each('[data-ps-legal-ogrn]', function (el) { if (legal.ogrn) el.textContent = legal.ogrn; });
+        each('[data-ps-legal-address]', function (el) { if (legal.address) el.textContent = legal.address; });
+        each('[data-ps-legal-line]', function (el) {
+          el.textContent = [legal.name, legal.inn ? 'ИНН ' + legal.inn : '', legal.ogrn ? 'ОГРН ' + legal.ogrn : ''].filter(Boolean).join(' · ');
+        });
+        each('[data-ps-year]', function (el) { el.textContent = String(new Date().getFullYear()); });
+      }
+
+      // Подсветка активного раздела в боковом меню
+      var links = Array.prototype.slice.call(document.querySelectorAll('[data-legal-link]'));
+      var docs = links.map(function (a) { return document.getElementById(a.getAttribute('data-legal-link')); }).filter(Boolean);
+      if (links.length && docs.length) {
+        var setActive = function (id) {
+          links.forEach(function (a) {
+            var on = a.getAttribute('data-legal-link') === id;
+            a.classList.toggle('is-active', on);
+            if (on) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+          });
+        };
+        // Активен последний документ, верх которого поднялся выше условной линии
+        // в верхней трети экрана. При переходе по якорю и после загрузки шрифтов
+        // пересчитываем ещё раз, чтобы подсветка не отставала от позиции скролла.
+        var pickActive = function () {
+          var line = Math.max(220, window.innerHeight * 0.32);
+          var current = docs[0].id;
+          docs.forEach(function (d) {
+            if (d.getBoundingClientRect().top <= line) current = d.id;
+          });
+          setActive(current);
+        };
+        var ticking = false;
+        var onScroll = function () {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(function () { ticking = false; pickActive(); });
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        window.addEventListener('hashchange', function () { pickActive(); });
+        links.forEach(function (a) {
+          a.addEventListener('click', function () {
+            setActive(a.getAttribute('data-legal-link'));
+            setTimeout(pickActive, 420);
+          });
+        });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(pickActive);
+        pickActive();
+        setTimeout(pickActive, 120);
+        setTimeout(pickActive, 450);
+      }
+    });
+  </script>
+</body>
+</html>

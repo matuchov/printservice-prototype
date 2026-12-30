@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 620" role="img" aria-label="Современное многофункциональное устройство PrintService на столе в офисе">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5f7fb"/>
+      <stop offset="0.55" stop-color="#e9eef6"/>
+      <stop offset="1" stop-color="#dce4ef"/>
+    </linearGradient>
+    <linearGradient id="window" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#e8f1ff"/>
+      <stop offset="1" stop-color="#cbdcf5"/>
+    </linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eadfd1"/>
+      <stop offset="0.4" stop-color="#d8c8b6"/>
+      <stop offset="1" stop-color="#b8a38f"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#f1f4f9"/>
+      <stop offset="1" stop-color="#d4dce8"/>
+    </linearGradient>
+    <linearGradient id="bodySide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#aebcd0" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#33415c"/>
+      <stop offset="0.5" stop-color="#1e2a42"/>
+      <stop offset="1" stop-color="#111a2c"/>
+    </linearGradient>
+    <linearGradient id="darkTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#44536f"/>
+      <stop offset="0.4" stop-color="#26344f"/>
+      <stop offset="1" stop-color="#172136"/>
+    </linearGradient>
+    <linearGradient id="cavity" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1220"/>
+      <stop offset="0.55" stop-color="#111c30"/>
+      <stop offset="1" stop-color="#1d2b46"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#67a4ff"/>
+      <stop offset="1" stop-color="#1d5bd3"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eaf0f8"/>
+    </linearGradient>
+    <linearGradient id="tray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7eef7"/>
+      <stop offset="1" stop-color="#b7c7db"/>
+    </linearGradient>
+    <linearGradient id="drawer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbfcfe"/>
+      <stop offset="1" stop-color="#e2e9f2"/>
+    </linearGradient>
+    <linearGradient id="pot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.7" stop-color="#e8edf5"/>
+      <stop offset="1" stop-color="#c8d2e0"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#12233f" flood-opacity="0.24"/>
+    </filter>
+    <filter id="shadowSm" x="-40%" y="-40%" width="180%" height="200%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#12233f" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <!-- фон -->
+  <rect width="760" height="620" fill="url(#wall)"/>
+  <circle cx="640" cy="80" r="220" fill="url(#sun)"/>
+  <circle cx="70" cy="90" r="150" fill="#ffffff" opacity="0.28"/>
+
+  <!-- окно справа -->
+  <g opacity="0.95">
+    <rect x="548" y="-20" width="230" height="380" rx="26" fill="#ffffff" opacity="0.55"/>
+    <rect x="558" y="-10" width="210" height="360" rx="20" fill="url(#window)"/>
+    <path d="M663 -10 V350 M558 170 H768" stroke="#ffffff" stroke-width="10" opacity="0.8"/>
+    <path d="M558 170 H768 M663 -10 V350" stroke="#b8cce8" stroke-width="2" opacity="0.55"/>
+    <path d="M596 118 C624 94 648 86 678 78 M598 150 C632 122 666 110 708 96" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <!-- световой луч -->
+  <path d="M548 20 L760 230 L760 420 L430 560 L340 560 Z" fill="url(#beam)" opacity="0.55"/>
+
+  <!-- настенная полка / декор -->
+  <g opacity="0.65">
+    <rect x="20" y="76" width="112" height="10" rx="5" fill="#cfd9e6"/>
+    <rect x="34" y="44" width="34" height="32" rx="5" fill="#dbe5f1"/>
+    <rect x="76" y="34" width="24" height="42" rx="5" fill="#c6d5e7"/>
+  </g>
+
+  <!-- стол -->
+  <path d="M0 548 L760 536 L760 620 L0 620 Z" fill="url(#desk)"/>
+  <path d="M0 548 L760 536" stroke="#f6eee4" stroke-width="4" opacity="0.8"/>
+  <path d="M0 592 L760 582 L760 620 L0 620 Z" fill="#8d7663" opacity="0.22"/>
+  <ellipse cx="300" cy="556" rx="255" ry="26" fill="#0b1a30" opacity="0.28" filter="url(#soft)"/>
+
+  <!-- растение слева -->
+  <g>
+    <g fill="#3f8a68">
+      <path d="M52 492 C30 460 16 430 14 396 C38 412 52 444 58 480 Z"/>
+      <path d="M56 492 C42 452 38 416 46 384 C64 408 68 450 64 490 Z" fill="#4c9a76"/>
+      <path d="M62 492 C68 452 86 420 106 400 C102 436 86 468 70 496 Z" fill="#357a5d"/>
+      <path d="M62 492 C82 464 100 452 120 446 C108 470 88 488 68 498 Z" fill="#5aa885"/>
+      <path d="M50 496 C28 482 12 478 2 478 C20 494 36 502 52 502 Z" fill="#4c9a76"/>
+    </g>
+    <path d="M56 490 C54 456 50 430 46 404 M62 490 C72 458 86 432 100 412 M54 492 C38 468 26 446 20 422" fill="none" stroke="#2b6b52" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M28 490 H86 L78 548 H36 Z" fill="url(#pot)"/>
+    <path d="M28 490 H86 L84 502 H30 Z" fill="#ffffff" opacity="0.7"/>
+    <ellipse cx="57" cy="490" rx="29" ry="6" fill="#b9c5d6"/>
+  </g>
+
+  <!-- стопка бумаги на столе справа -->
+  <g filter="url(#shadowSm)">
+    <rect x="566" y="528" width="112" height="10" rx="4" fill="#c3cfdd"/>
+    <rect x="572" y="518" width="100" height="11" rx="4" fill="#f6f9fd" stroke="#c7d4e5"/>
+    <rect x="578" y="508" width="90" height="11" rx="4" fill="#ffffff" stroke="#c7d4e5"/>
+    <rect x="592" y="512" width="44" height="3" rx="1.5" fill="#b7c7dc"/>
+  </g>
+
+  <!-- кружка -->
+  <g>
+    <path d="M632 490 h36 l-4 56 h-28 Z" fill="#ffffff" opacity="0.92"/>
+    <path d="M668 500 c18 0 18 30 0 30" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.92"/>
+    <ellipse cx="650" cy="490" rx="18" ry="5" fill="#d8e2ef"/>
+    <ellipse cx="650" cy="491" rx="13" ry="3" fill="#6d5745"/>
+  </g>
+
+  <!-- растение справа -->
+  <g opacity="0.95">
+    <g fill="#3d8465">
+      <path d="M702 502 C686 474 680 446 684 420 C700 442 706 470 708 498 Z"/>
+      <path d="M706 502 C702 468 712 438 730 420 C732 452 722 480 712 504 Z" fill="#4f9b79"/>
+      <path d="M706 504 C724 486 742 478 760 474 L760 492 C738 498 722 506 708 510 Z" fill="#357a5d"/>
+    </g>
+    <path d="M690 508 H744 L738 548 H696 Z" fill="url(#pot)"/>
+    <path d="M690 508 H744 L742 518 H692 Z" fill="#ffffff" opacity="0.65"/>
+  </g>
+
+  <!-- принтер -->
+  <g filter="url(#shadow)">
+    <!-- ножки -->
+    <rect x="130" y="536" width="30" height="14" rx="5" fill="#2a374f"/>
+    <rect x="370" y="536" width="30" height="14" rx="5" fill="#2a374f"/>
+
+    <!-- корпус -->
+    <rect x="86" y="262" width="356" height="278" rx="24" fill="url(#body)"/>
+    <rect x="86" y="262" width="356" height="278" rx="24" fill="url(#bodySide)"/>
+    <rect x="86" y="262" width="356" height="278" rx="24" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.75"/>
+    <rect x="87" y="263" width="354" height="276" rx="23" fill="none" stroke="#bfcbdb" stroke-width="1"/>
+
+    <!-- верхний блок сканера -->
+    <rect x="116" y="156" width="286" height="62" rx="17" fill="url(#darkTop)"/>
+    <rect x="94" y="204" width="350" height="72" rx="21" fill="url(#dark)"/>
+    <path d="M118 208 H420" stroke="#5a6d8d" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+
+    <!-- лоток автоподачи -->
+    <g>
+      <rect x="160" y="142" width="164" height="15" rx="4" fill="#f8fbff" stroke="#c9d6e7"/>
+      <rect x="176" y="147" width="58" height="3" rx="1.5" fill="#b5c6dc"/>
+      <path d="M196 158 H402 L388 178 H186 Z" fill="#2a3954"/>
+      <path d="M206 162 H386" stroke="#5c7294" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
+      <path d="M404 168 L440 176 L430 198 L396 190 Z" fill="#1b2740"/>
+      <path d="M414 176 L430 180" stroke="#5a7194" stroke-width="2.4" stroke-linecap="round" opacity="0.6"/>
+    </g>
+
+    <!-- панель управления -->
+    <g filter="url(#shadowSm)">
+      <rect x="336" y="212" width="100" height="52" rx="12" fill="#0f192c" stroke="#3a4d6d"/>
+      <rect x="346" y="220" width="46" height="27" rx="6" fill="url(#screen)"/>
+      <rect x="352" y="227" width="24" height="3" rx="1.5" fill="#ffffff" opacity="0.85"/>
+      <rect x="352" y="234" width="16" height="3" rx="1.5" fill="#d4e6ff" opacity="0.75"/>
+      <circle cx="408" cy="228" r="4.5" fill="#3d7bf0"/>
+      <circle cx="421" cy="228" r="4.5" fill="#243654"/>
+      <circle cx="408" cy="243" r="4.5" fill="#243654"/>
+      <circle cx="421" cy="243" r="4.5" fill="#39c58a"/>
+      <circle cx="434" cy="236" r="2.6" fill="#a9ffdc"/>
+    </g>
+
+    <!-- бренд на корпусе -->
+    <g transform="translate(113 289)">
+      <rect width="21" height="21" rx="6" fill="#2f7df6"/>
+      <path d="M6 10.5 V8.5 a2 2 0 0 1 2-2 h5 a2 2 0 0 1 2 2 v2 M4.5 10.5 h12 v5.5 h-12 z M7.5 16 h6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="29" y="15" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#44546d" letter-spacing="0.2">PrintService</text>
+    </g>
+    <circle cx="410" cy="299" r="3.5" fill="#3d7bf0"/>
+    <circle cx="421" cy="299" r="3.5" fill="#cbd6e4"/>
+
+    <!-- выходной отсек -->
+    <rect x="112" y="318" width="288" height="86" rx="16" fill="url(#cavity)"/>
+    <rect x="118" y="324" width="276" height="74" rx="11" fill="none" stroke="#31435f" stroke-opacity="0.55"/>
+    <rect x="126" y="330" width="62" height="4" rx="2" fill="#4b90ff" opacity="0.65"/>
+
+    <!-- напечатанный лист -->
+    <g>
+      <path d="M176 326 H352 L346 412 H170 Z" fill="#0a1120" opacity="0.5" transform="translate(5 5)"/>
+      <path d="M178 326 H352 L346 408 H172 Z" fill="url(#paper)"/>
+      <path d="M178 326 H352 L351 335 H177 Z" fill="#d9e3f0" opacity="0.8"/>
+      <rect x="196" y="346" width="62" height="8" rx="3" fill="#1c3a74"/>
+      <rect x="196" y="360" width="116" height="4" rx="2" fill="#b8c7db"/>
+      <rect x="196" y="369" width="98" height="4" rx="2" fill="#c8d4e4"/>
+      <rect x="196" y="378" width="108" height="4" rx="2" fill="#c8d4e4"/>
+      <rect x="196" y="389" width="44" height="6" rx="3" fill="#3d7bf0"/>
+      <rect x="300" y="346" width="34" height="34" rx="6" fill="#e5edf8"/>
+      <path d="M306 370 l8 -9 l7 6 l6 -9 l6 12" fill="none" stroke="#3d7bf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- губка выходного лотка -->
+    <rect x="132" y="400" width="250" height="17" rx="8.5" fill="url(#tray)"/>
+    <rect x="132" y="400" width="250" height="6" rx="3" fill="#ffffff" opacity="0.55"/>
+    <rect x="250" y="407" width="68" height="4" rx="2" fill="#7e93ad"/>
+
+    <!-- нижние лотки -->
+    <g>
+      <rect x="104" y="432" width="320" height="38" rx="11" fill="url(#drawer)" stroke="#c3cfde"/>
+      <rect x="240" y="440" width="90" height="7" rx="3.5" fill="#8fa2ba"/>
+      <circle cx="121" cy="451" r="3" fill="#3d7bf0"/>
+      <rect x="104" y="480" width="320" height="38" rx="11" fill="url(#drawer)" stroke="#c3cfde"/>
+      <rect x="240" y="488" width="90" height="7" rx="3.5" fill="#8fa2ba"/>
+      <rect x="120" y="497" width="22" height="4" rx="2" fill="#c3cfde"/>
+    </g>
+  </g>
+
+  <!-- блики и декор -->
+  <circle cx="690" cy="280" r="5" fill="#ffffff" opacity="0.7"/>
+  <circle cx="468" cy="116" r="4" fill="#9bbcf3" opacity="0.8"/>
+  <circle cx="42" cy="322" r="4" fill="#9bbcf3" opacity="0.6"/>
+  <path d="M476 60 v14 M469 67 h14" stroke="#9bbcf3" stroke-width="2.4" stroke-linecap="round" opacity="0.7"/>
+</svg>

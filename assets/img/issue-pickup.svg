@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Принтер не захватывает бумагу">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1f4f9"/>
+      <stop offset="1" stop-color="#dde5f0"/>
+    </linearGradient>
+    <linearGradient id="roller" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d4f70"/>
+      <stop offset="0.45" stop-color="#1c2942"/>
+      <stop offset="1" stop-color="#0c1424"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#edf2f9"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f9fc"/>
+      <stop offset="1" stop-color="#c5d1e0"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#17325c" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="260" rx="26" fill="url(#bg)"/>
+  <circle cx="62" cy="46" r="70" fill="#ffffff" opacity="0.42"/>
+  <circle cx="348" cy="226" r="78" fill="#c9d8ec" opacity="0.5"/>
+
+  <!-- лоток -->
+  <g filter="url(#shadow)">
+    <path d="M38 182 L250 182 L286 236 L18 236 Z" fill="#d8e2ee"/>
+    <path d="M38 182 L250 182 L244 194 L43 194 Z" fill="#aebfd5"/>
+    <path d="M43 194 L244 194 L274 236 L18 236 Z" fill="url(#metal)"/>
+    <rect x="74" y="210" width="130" height="6" rx="3" fill="#9fb1c8"/>
+
+    <!-- лист в лотке -->
+    <g transform="rotate(-8 148 190)">
+      <rect x="66" y="160" width="172" height="26" rx="4" fill="url(#paper)" stroke="#c7d5e6"/>
+      <rect x="84" y="168" width="60" height="3.5" rx="1.7" fill="#b9c9de"/>
+      <rect x="84" y="175" width="42" height="3.5" rx="1.7" fill="#cfdcea"/>
+    </g>
+
+    <!-- ролик захвата -->
+    <g transform="rotate(-11 200 104)">
+      <rect x="112" y="80" width="178" height="50" rx="25" fill="url(#roller)"/>
+      <path d="M138 88 C170 82 230 82 264 88" fill="none" stroke="#6f88ae" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+      <g stroke="#0a1120" stroke-width="2" opacity="0.55">
+        <line x1="150" y1="84" x2="150" y2="128"/>
+        <line x1="176" y1="82" x2="176" y2="130"/>
+        <line x1="226" y1="82" x2="226" y2="130"/>
+        <line x1="252" y1="84" x2="252" y2="128"/>
+      </g>
+      <rect x="98" y="94" width="22" height="22" rx="7" fill="#3d7bf0"/>
+      <rect x="282" y="94" width="22" height="22" rx="7" fill="#3d7bf0"/>
+    </g>
+
+    <!-- лист, который не проходит -->
+    <g transform="rotate(16 252 158)">
+      <rect x="214" y="120" width="78" height="92" rx="5" fill="url(#paper)" stroke="#c7d5e6"/>
+      <rect x="228" y="136" width="40" height="4" rx="2" fill="#b9c9de"/>
+      <rect x="228" y="146" width="28" height="4" rx="2" fill="#cfdcea"/>
+    </g>
+  </g>
+
+  <!-- стрелка движения -->
+  <path d="M122 120 C142 106 164 106 182 120" fill="none" stroke="#2f7df6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M172 108 L185 121 L169 128" fill="none" stroke="#2f7df6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="316" cy="68" r="24" fill="#fff6e5" stroke="#f3b33d" stroke-width="1.5"/>
+  <path d="M308 68 H324 M316 60 V76" stroke="#f3a712" stroke-width="4" stroke-linecap="round"/>
+</svg>
